@@ -1,0 +1,15 @@
+# Uptime Kuma em um servidor de casa.
+# O endereço e a porta vêm do arquivo .env (copie de .env.example).
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      # Tudo o que o Kuma guarda fica aqui. Use um disco local, não NFS.
+      - ./data:/app/data
+    ports:
+      # Sem .env, o painel só abre no próprio servidor.
+      - "${KUMA_IP:-127.0.0.1}:${KUMA_PORTA:-3001}:3001"

@@ -1,0 +1,10 @@
+# configuração da sua máquina
+.env
+
+# dados do Kuma: guardam o token do Telegram e as senhas dos monitores
+data/
+backup/
+*.tar.gz
+*.db
+
+.DS_Store
